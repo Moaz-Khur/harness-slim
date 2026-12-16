@@ -8,6 +8,10 @@
 #   sh install.sh --cursor     .cursor/rules/harness-slim.mdc
 #   sh install.sh --gemini     append to GEMINI.md
 #   sh install.sh --agents     AGENTS.md (create it, or append if it exists)
+#   sh install.sh --copilot    append to .github/copilot-instructions.md
+#   sh install.sh --windsurf   .windsurf/rules/harness-slim.md
+#   sh install.sh --cline      .clinerules/harness-slim.md
+#   sh install.sh --roo        .roo/rules/harness-slim.md
 #
 # For every project and session (user-level):
 #   sh install.sh --global            all tools, in your home folder
@@ -15,6 +19,10 @@
 #   sh install.sh --global --codex    append to ~/.codex/AGENTS.md
 #   sh install.sh --global --gemini   ~/.gemini/GEMINI.md
 #   sh install.sh --global --agents   ~/.codex/AGENTS.md
+#   sh install.sh --global --opencode append to ~/.config/opencode/AGENTS.md
+#
+# Chat apps (ChatGPT, Claude, Gemini and others): paste the Short version
+# from SKILL.md into the app's custom instructions.
 #
 #   --all       every tool      --dry-run   show what would change, write nothing
 #
@@ -30,7 +38,7 @@ GLOBAL=0
 TARGETS=""
 
 usage() {
-  sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 add() {
@@ -44,7 +52,12 @@ for arg in "$@"; do
     --cursor) add cursor ;;
     --gemini) add gemini ;;
     --agents) add agents ;;
-    --all) add claude; add codex; add cursor; add gemini; add agents ;;
+    --copilot) add copilot ;;
+    --windsurf) add windsurf ;;
+    --cline) add cline ;;
+    --roo) add roo ;;
+    --opencode) add opencode ;;
+    --all) add claude; add codex; add cursor; add gemini; add agents; add copilot; add windsurf; add cline; add roo ;;
     --global) GLOBAL=1 ;;
     --dry-run) DRY=1 ;;
     -h|--help) usage; exit 0 ;;
@@ -53,7 +66,7 @@ for arg in "$@"; do
 done
 
 if [ "$GLOBAL" -eq 1 ]; then
-  [ -z "$TARGETS" ] && { add claude; add codex; add cursor; add gemini; add agents; }
+  [ -z "$TARGETS" ] && { add claude; add codex; add cursor; add gemini; add agents; add opencode; }
   BASE="$HOME"
 else
   BASE="."
@@ -65,16 +78,21 @@ if [ -z "$TARGETS" ]; then
   { [ -d .cursor ] || [ -f .cursorrules ]; } && add cursor
   { [ -d .gemini ] || [ -f GEMINI.md ]; } && add gemini
   [ -f AGENTS.md ] && add agents
+  { [ -d .github ] || [ -f .github/copilot-instructions.md ]; } && add copilot
+  { [ -d .windsurf ] || [ -f .windsurfrules ]; } && add windsurf
+  { [ -d .clinerules ] || [ -f .clinerules ]; } && add cline
+  { [ -d .roo ] || [ -d .roorules ]; } && add roo
+  [ -d .opencode ] && add agents
   if [ -z "$TARGETS" ]; then
     if [ -t 0 ]; then
       echo "No tool detected in this folder."
-      printf "Install for which? (claude codex cursor gemini agents, or all) [agents]: "
+      printf "Install for which? (claude codex cursor gemini agents copilot windsurf cline roo, or all) [agents]: "
       read -r answer || answer=""
       [ -z "$answer" ] && answer=agents
       for t in $answer; do
         case "$t" in
-          claude|codex|cursor|gemini|agents) add "$t" ;;
-          all) add claude; add codex; add cursor; add gemini; add agents ;;
+          claude|codex|cursor|gemini|agents|copilot|windsurf|cline|roo|opencode) add "$t" ;;
+          all) add claude; add codex; add cursor; add gemini; add agents; add copilot; add windsurf; add cline; add roo ;;
           *) echo "Unknown choice: $t" >&2; exit 2 ;;
         esac
       done
@@ -103,6 +121,10 @@ trap 'rm -rf "$TMP"' EXIT
 
 place() {
   # place <repo file> <destination file>
+  if [ -f "$2" ] && grep -q '^# Harness Slim$' "$2"; then
+    echo "$2 already contains Harness Slim; left unchanged"
+    return
+  fi
   if [ "$DRY" -eq 1 ]; then
     echo "would write $2"
     return
@@ -142,6 +164,8 @@ for t in $TARGETS; do
       gemini) append SKILL.md "$BASE/.gemini/GEMINI.md" ;;
       agents) append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
       cursor) echo "Cursor keeps global rules in its settings: paste the Short version from SKILL.md into Cursor Settings > Rules (User Rules)." ;;
+      opencode) append AGENTS.md "$BASE/.config/opencode/AGENTS.md" ;;
+      copilot|windsurf|cline|roo) echo "$t: no standard user-level file is written; install it in each project (run without --global), or paste the Short version from SKILL.md into the tool's global rules setting." ;;
     esac
   else
     case "$t" in
@@ -150,6 +174,11 @@ for t in $TARGETS; do
       cursor) place .cursor/rules/harness-slim.mdc .cursor/rules/harness-slim.mdc ;;
       gemini) append SKILL.md GEMINI.md ;;
       agents) append AGENTS.md AGENTS.md ;;
+      opencode) append AGENTS.md AGENTS.md ;;
+      copilot) append AGENTS.md .github/copilot-instructions.md ;;
+      windsurf) place AGENTS.md .windsurf/rules/harness-slim.md ;;
+      cline) if [ -f .clinerules ]; then append AGENTS.md .clinerules; else place AGENTS.md .clinerules/harness-slim.md; fi ;;
+      roo) place AGENTS.md .roo/rules/harness-slim.md ;;
     esac
   fi
 done

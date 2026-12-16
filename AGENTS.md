@@ -1,6 +1,6 @@
 # Harness Slim
 
-**Find the lines in agent rule files that spend tokens without improving results, and slim them without losing a requirement.**
+**Find the lines in agent rule files that spend tokens without improving results, and slim them without losing a requirement. For every AI tool.**
 
 ## When to use
 
@@ -10,7 +10,7 @@
 
 ## Steps
 
-1. **Find the files.** Look for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md`, `.github/copilot-instructions.md`, and rules folders such as `.cursor/rules/`. Only read files inside the current project unless the user names another path.
+1. **Find the files.** Look for every instruction file the project uses: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md` (including `skills/**/SKILL.md`), `.github/copilot-instructions.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `CONVENTIONS.md`, and rules folders such as `.cursor/rules/`, `.windsurf/rules/`, `.clinerules/`, `.roo/rules/` and `.github/instructions/`. Only read files inside the current project unless the user names another path.
 2. **Lint.** If a shell is available, run `python3 harness_slim.py .` from the project root (or `python3 harness_slim.py <file>`). Add `--json` for machine-readable output. If the script is not present, apply the checks below by hand and give line numbers.
 3. **Review each finding.** A finding is a hint, not a verdict. Keep a line if it states a real project requirement, a command, a path or a safety limit.
 4. **Propose the slimmer file** in a code block or as a diff. Keep every requirement, command, path and constraint. Change wording only where a finding justifies it.
@@ -41,5 +41,5 @@
 For custom-instruction boxes. Paste this block on its own:
 
 ```
-Harness Slim: When I ask you to audit, slim or shorten agent rule files (AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, rules folders), list each token-wasting line with its line number: shouted boosters and all-caps alarms, forced "step by step" reasoning, role-play openers, repeated "double-check" loops, forced reviewer or sub-agent steps, filler phrases, duplicated instructions, and oversized files. Then propose a slimmer version that keeps every requirement, command, path and safety limit, and report what changed and the estimated tokens saved (characters / 4). Do not edit files unless I ask. If I do not ask for an audit, answer normally.
+Harness Slim: When I ask you to audit, slim or shorten agent rule files (AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, Copilot, Cursor, Windsurf, Cline and other rules files), list each token-wasting line with its line number: shouted boosters and all-caps alarms, forced "step by step" reasoning, role-play openers, repeated "double-check" loops, forced reviewer or sub-agent steps, filler phrases, duplicated instructions, and oversized files. Then propose a slimmer version that keeps every requirement, command, path and safety limit, and report what changed and the estimated tokens saved (characters / 4). Do not edit files unless I ask. If I do not ask for an audit, answer normally.
 ```

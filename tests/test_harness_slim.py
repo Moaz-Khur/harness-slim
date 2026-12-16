@@ -127,6 +127,25 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(data["summary"]["findings"], 0)
 
+    def test_discovers_rule_files_of_every_tool(self):
+        wanted = [
+            "AGENTS.md", "AGENT.md", "CLAUDE.md", "GEMINI.md", "QWEN.md", "CONVENTIONS.md", ".goosehints",
+            ".github/copilot-instructions.md", ".github/instructions/py.instructions.md",
+            ".cursorrules", ".cursor/rules/a.mdc", ".claude/rules/b.md",
+            ".windsurfrules", ".windsurf/rules/w.md", ".clinerules/01-style",
+            ".roo/rules/r.md", ".kilocode/rules/k.md", ".continue/rules/c.md", ".kiro/steering/s.md",
+            ".trae/rules/t.md", ".agents/rules/g.md", ".opencode/rules/o.md", ".augment/rules/u.md",
+            "skills/deep/nested/SKILL.md",
+        ]
+        for rel in wanted:
+            self.write(rel, "ok\n")
+        for rel in ["README.md", "docs/guide.md", ".cursor/rules/logo.png", ".roo/rules/image.png"]:
+            self.write(rel, "CRITICAL: not a rule file\n")
+        code, out, _ = self.run_cli(self.d, "--json")
+        names = sorted(os.path.relpath(r["path"], self.d).replace(os.sep, "/") for r in json.loads(out)["results"])
+        self.assertEqual(names, sorted(wanted))
+        self.assertEqual(code, 0)
+
     def test_explicit_file_is_scanned_whatever_its_name(self):
         p = self.write("notes.txt", "Think step by step.\n")
         code, out, _ = self.run_cli(p)

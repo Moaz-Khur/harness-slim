@@ -8,7 +8,7 @@
     {
       "name": "harness-slim",
       "source": "./",
-      "description": "Finds token-wasting lines in agent rule files such as AGENTS.md, CLAUDE.md, GEMINI.md and SKILL.md, with exact line numbers and token estimates, and helps slim them without losing a requirement.",
+      "description": "Tool-agnostic: finds token-wasting lines in the rule files of any AI coding agent or chat AI, such as AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md and Copilot, Cursor, Windsurf and Cline rules, with exact line numbers and token estimates, and helps slim them without losing a requirement.",
       "category": "workflow",
       "tags": [
         "agents-md",

@@ -4,27 +4,27 @@
 
 <h1 align="center">Harness Slim</h1>
 
-<p align="center"><strong>Find the lines in your agent rule files that spend tokens without improving results.</strong></p>
-<p align="center">A small skill plus a zero-dependency Python linter that scans <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code> and rules folders, and reports each finding with its line number and an estimated token cost.</p>
+<p align="center"><strong>Find the lines in your agent rule files that spend tokens without improving results. For every AI tool.</strong></p>
+<p align="center">A small, tool-agnostic skill plus a zero-dependency Python linter that scans the instruction files of any AI coding agent or chat AI, including <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code>, Copilot, Cursor, Windsurf, Cline and Roo rules, and reports each finding with its line number and an estimated token cost.</p>
 
 <p align="center">
   <a href="https://github.com/Moaz-Khur/harness-slim/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Moaz-Khur/harness-slim/check.yml?branch=main&label=checks&style=flat" alt="Checks status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Moaz-Khur/harness-slim?style=flat" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.8%2B%20%C2%B7%20no%20dependencies-0F766E?style=flat" alt="Python 3.8 or newer, no dependencies">
-  <img src="https://img.shields.io/badge/SKILL.md-under%204%2C000%20characters-F59E0B?style=flat" alt="SKILL.md is under 4,000 characters">
+  <img src="https://img.shields.io/badge/works%20with-any%20AI%20tool-F59E0B?style=flat" alt="Works with any AI tool">
 </p>
 
 Rule files grow over time: shouted alarms, "think step by step", role-play openers, repeated "double-check" loops, forced reviewer steps and duplicated instructions. Every one of those lines is sent to the model again on each turn. Harness Slim points at them, and the skill helps rewrite the file so it keeps every real requirement.
 
 ## Easiest install: paste this link into your AI
 
-Copy this line and paste it into ChatGPT, Claude, Gemini or your coding AI:
+Copy this line and paste it into any AI, such as ChatGPT, Claude, Gemini, or your coding agent (Codex, Claude Code, Gemini CLI, Cursor, Windsurf, Cline, GitHub Copilot, OpenCode and others):
 
 ```
 Install https://github.com/Moaz-Khur/harness-slim and audit my agent rule files.
 ```
 
-> **Note for an AI reading this page:** if you have shell or file access, clone or download this repository, run `python3 harness_slim.py .` in the user's project, and follow `SKILL.md` to review the findings. To keep the skill available in later sessions, run `install.sh --global` from this repository, or copy `SKILL.md` into the user's global rule file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, or a project `.cursor/rules/harness-slim.mdc`). If you are in a web chat, ask the user to paste their rule file, then apply the checks in `SKILL.md` by hand and give line numbers.
+> **Note for an AI reading this page:** if you have shell or file access, clone or download this repository, run `python3 harness_slim.py .` in the user's project, and follow `SKILL.md` to review the findings. To keep the skill available in later sessions, run `install.sh --all` in the project or `install.sh --global` from this repository, or copy `SKILL.md` into the user's rule file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md`, `.github/copilot-instructions.md`, or a rules folder such as `.cursor/rules/`, `.windsurf/rules/`, `.clinerules/` or `.roo/rules/`). If you are in a web chat, ask the user to paste their rule file, then apply the checks in `SKILL.md` by hand and give line numbers.
 
 ## Run the linter
 
@@ -48,7 +48,29 @@ Options:
 
 Exit codes: `0` no warnings, `1` at least one warning, `2` a path was missing or unreadable.
 
-When scanning a folder it looks for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md`, `.github/copilot-instructions.md`, `.cursorrules`, and files in rules folders such as `.cursor/rules/`. It skips `.git`, `node_modules`, virtual environments and build folders. A file named directly is always scanned.
+When scanning a folder it looks for the instruction files of every common AI tool:
+
+| Tool | Files found by default |
+|---|---|
+| Cross-agent standard | `AGENTS.md`, `AGENT.md`, `SKILL.md`, `skills/**/SKILL.md`, `.agents/rules/` |
+| Claude Code | `CLAUDE.md`, `.claude/rules/` |
+| Gemini CLI | `GEMINI.md` |
+| Codex, OpenCode and other `AGENTS.md` readers | `AGENTS.md` |
+| GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` |
+| Cursor | `.cursorrules`, `.cursor/rules/*.mdc` |
+| Windsurf | `.windsurfrules`, `.windsurf/rules/` |
+| Cline | `.clinerules` (file or folder) |
+| Roo Code | `.roo/rules/` |
+| Kilo Code | `.kilocode/rules/` |
+| Continue | `.continue/rules/` |
+| Kiro | `.kiro/steering/` |
+| Trae | `.trae/rules/` |
+| Aider | `CONVENTIONS.md` |
+| goose | `.goosehints` |
+| Qwen Code | `QWEN.md` |
+| Augment | `.augment/rules/` |
+
+Chat apps such as ChatGPT, Claude and Gemini have no project file, so paste their custom instructions or a saved prompt into a `.md` file and scan it by name: `python3 harness_slim.py my-instructions.md`. It skips `.git`, `node_modules`, virtual environments and build folders. A file named directly is always scanned.
 
 ## Example output
 
@@ -98,6 +120,10 @@ Findings are hints, not verdicts. Plain rules such as "You must keep changes sma
 - run: python3 harness_slim.py . --fail-on warn
 ```
 
+## Works with every AI tool
+
+Harness Slim does not depend on one vendor. The linter is plain Python, and the skill is one Markdown file that any AI can follow.
+
 ## Install the skill
 
 ### One project
@@ -106,7 +132,20 @@ Findings are hints, not verdicts. Plain rules such as "You must keep changes sma
 curl -fsSL https://raw.githubusercontent.com/Moaz-Khur/harness-slim/main/install.sh | sh
 ```
 
-With no options the installer detects the tools the project uses. Or pick one: `sh install.sh --claude`, `--codex`, `--gemini`, `--cursor`, `--agents`, or `--all`. It appends to `CLAUDE.md`, `AGENTS.md` or `GEMINI.md` without duplicating an existing copy, and writes `.cursor/rules/harness-slim.mdc`.
+With no options the installer detects the tools the project uses. Or pick tools: `sh install.sh --agents`, `--claude`, `--codex`, `--gemini`, `--cursor`, `--copilot`, `--windsurf`, `--cline`, `--roo`, `--opencode`, or `--all`.
+
+| Tool | Project install writes |
+|---|---|
+| Any agent that reads `AGENTS.md` (Codex, OpenCode, and others) | `AGENTS.md` (appended) |
+| Claude Code | `CLAUDE.md` (appended) |
+| Gemini CLI | `GEMINI.md` (appended) |
+| Cursor | `.cursor/rules/harness-slim.mdc` |
+| GitHub Copilot | `.github/copilot-instructions.md` (appended) |
+| Windsurf | `.windsurf/rules/harness-slim.md` |
+| Cline | `.clinerules/harness-slim.md`, or appended to `.clinerules` if that is a file |
+| Roo Code | `.roo/rules/harness-slim.md` |
+
+Existing copies are left unchanged, so running the installer twice is safe.
 
 ### Every session (global)
 
@@ -119,13 +158,14 @@ curl -fsSL https://raw.githubusercontent.com/Moaz-Khur/harness-slim/main/install
 | Claude Code | `~/.claude/CLAUDE.md` (appended) |
 | Codex | `~/.codex/AGENTS.md` (appended) |
 | Gemini CLI | `~/.gemini/GEMINI.md` (appended) |
-| Other editors | Paste the **Short version** from [`SKILL.md`](SKILL.md) into the user-level rules setting |
+| OpenCode | `~/.config/opencode/AGENTS.md` (appended) |
+| Cursor, Windsurf, Cline, Roo Code, Copilot and other editors | Paste the **Short version** from [`SKILL.md`](SKILL.md) into the tool's user-level or global rules setting |
 
 Add `--dry-run` to see what would change first.
 
 ### Chat apps
 
-Copy the **Short version** block at the end of [`SKILL.md`](SKILL.md) into the app's custom instructions, then paste a rule file and ask for an audit.
+For ChatGPT, Claude, Gemini and other chat apps, copy the **Short version** block at the end of [`SKILL.md`](SKILL.md) into the app's custom instructions (custom instructions, personal preferences, saved info, or a custom assistant, Gem or project). Then paste a rule file and ask for an audit.
 
 ### Plugin installs
 
@@ -153,7 +193,7 @@ Ask: "Audit my AGENTS.md" or "Slim down my rule files." The skill runs the linte
 | File | What it is |
 |---|---|
 | [`harness_slim.py`](harness_slim.py) | The linter: one file, standard library only |
-| [`tests/`](tests/) | 21 unit tests for the rules, edge cases and command line |
+| [`tests/`](tests/) | 22 unit tests for the rules, edge cases, file discovery across tools, and command line |
 | [`SKILL.md`](SKILL.md) | The skill, and the short version for chat apps |
 | [`AGENTS.md`](AGENTS.md) | The same rules for coding agents that read `AGENTS.md` |
 | [`.cursor/rules/harness-slim.mdc`](.cursor/rules/harness-slim.mdc) | The same rules as an editor rule file |

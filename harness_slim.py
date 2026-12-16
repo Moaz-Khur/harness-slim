@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """harness-slim: find token-wasting lines in agent rule files.
 
-Scans AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, copilot-instructions and
+Tool-agnostic: scans AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, Copilot,
+Cursor, Windsurf, Cline, Roo, Kilo Code, Continue, Kiro and other instruction files and
 rules folders, and reports each finding with its file, line number, a rule
 code and an estimated token cost. Python 3.8+, standard library only.
 
@@ -17,10 +18,18 @@ import sys
 VERSION = "1.0.0"
 
 RULE_NAMES = {
-    "AGENTS.md", "CLAUDE.md", "GEMINI.md", "SKILL.md", "copilot-instructions.md",
+    # Cross-agent standards
+    "AGENTS.md", "AGENT.md", "SKILL.md",
+    # Tool-specific instruction files
+    "CLAUDE.md", "GEMINI.md", "QWEN.md", "CONVENTIONS.md",
+    "copilot-instructions.md", ".goosehints",
     ".cursorrules", ".windsurfrules", ".clinerules",
 }
-RULE_DIRS = (".cursor/rules", ".claude/rules", ".windsurf/rules", ".clinerules", ".github/instructions")
+RULE_DIRS = (
+    ".cursor/rules", ".claude/rules", ".windsurf/rules", ".clinerules", ".github/instructions",
+    ".roo/rules", ".continue/rules", ".kilocode/rules", ".kiro/steering", ".trae/rules",
+    ".agents/rules", ".opencode/rules", ".augment/rules",
+)
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "dist", "build", "target", "vendor",
              "__pycache__", ".next", "site-packages", ".tox", "coverage"}
 TEXT_EXT = {".md", ".mdc", ".txt", ".markdown"}
@@ -69,7 +78,8 @@ def is_rule_file(path, root):
         return True
     rel = os.path.relpath(path, root).replace(os.sep, "/")
     ext = os.path.splitext(name)[1].lower()
-    if ext in TEXT_EXT and any(("/" + d + "/") in ("/" + rel) for d in RULE_DIRS):
+    in_rules_dir = any(("/" + d + "/") in ("/" + rel) for d in RULE_DIRS)
+    if in_rules_dir and (ext in TEXT_EXT or ext == ""):
         return True
     if name == "SKILL.md" or rel.endswith("/SKILL.md"):
         return True
