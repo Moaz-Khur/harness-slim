@@ -1,0 +1,6 @@
+{
+  "name": "harness-slim",
+  "version": "1.0.0",
+  "description": "Finds token-wasting lines in agent rule files such as AGENTS.md, CLAUDE.md, GEMINI.md and SKILL.md, with exact line numbers and token estimates, and helps slim them without losing a requirement.",
+  "contextFileName": "SKILL.md"
+}

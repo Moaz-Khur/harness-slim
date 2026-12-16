@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="200" height="200" role="img" aria-label="Harness Slim logo: a document with lines being trimmed down to fewer, shorter lines">
+  <rect x="10" y="10" width="120" height="120" rx="28" fill="#0F766E"/>
+  <path d="M46 30 H80 L96 46 V108 A4 4 0 0 1 92 112 H46 A4 4 0 0 1 42 108 V34 A4 4 0 0 1 46 30 Z" fill="#FFFFFF"/>
+  <path d="M80 30 V46 H96" fill="#CCFBF1"/>
+  <rect x="52" y="56" width="34" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="52" y="68" width="28" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="52" y="80" width="34" height="6" rx="3" fill="#0F766E"/>
+  <rect x="52" y="92" width="20" height="6" rx="3" fill="#0F766E"/>
+  <path d="M104 62 L118 70 L104 78" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

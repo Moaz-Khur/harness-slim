@@ -1,0 +1,21 @@
+{
+  "name": "harness-slim",
+  "description": "Harness Slim: find and remove token-wasting lines in agent rule files.",
+  "owner": {
+    "name": "Moaz-Khur"
+  },
+  "plugins": [
+    {
+      "name": "harness-slim",
+      "source": "./",
+      "description": "Finds token-wasting lines in agent rule files such as AGENTS.md, CLAUDE.md, GEMINI.md and SKILL.md, with exact line numbers and token estimates, and helps slim them without losing a requirement.",
+      "category": "workflow",
+      "tags": [
+        "agents-md",
+        "linting",
+        "token-saving",
+        "context-engineering"
+      ]
+    }
+  ]
+}
